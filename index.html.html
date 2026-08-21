@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Thử Tốt Nghiệp Môn Công Nghệ - GDTX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-p-4">
+
+    <div class="max-w-4xl mx-auto my-8 bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-100">
+        <header class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-6 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold uppercase tracking-wider">Đề Thi Thử Tốt Nghiệp THPT - Môn Công Nghệ</h1>
+            <p class="text-emerald-100 mt-2 text-sm md:text-base">Định hướng Nông nghiệp | Dành cho học viên GDTX</p>
+        </header>
+
+        <div class="p-6 md:p-8">
+            <!-- Form nhập thông tin học sinh -->
+            <div id="student-info-section" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-6 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <div class="w-full sm:w-1/2">
+                    <label class="block text-sm font-semibold text-emerald-900 mb-1">Họ và tên học viên:</label>
+                    <input type="text" id="student-name" placeholder="Nhập họ và tên của bạn..." class="w-full px-4 py-2 border border-emerald-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                </div>
+                <div class="w-full sm:w-1/2">
+                    <label class="block text-sm font-semibold text-emerald-900 mb-1">Lớp / Trung tâm GDTX:</label>
+                    <input type="text" id="student-class" placeholder="Nhập lớp (VD: 12A)..." class="w-full px-4 py-2 border border-emerald-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                </div>
+            </div>
+
+            <form id="quiz-form">
+                <!-- Phần 1: Trắc nghiệm đơn -->
+                <section class="mb-10">
+                    <div class="border-b-2 border-emerald-600 pb-2 mb-6">
+                        <h2 class="text-xl font-bold text-emerald-800">PHẦN I. Câu hỏi trắc nghiệm nhiều phương án lựa chọn</h2>
+                        <p class="text-sm text-slate-500">Thí sinh trả lời từ câu 1 đến câu 24. Mỗi câu hỏi chỉ chọn một phương án đúng nhất.</p>
+                    </div>
+                    <div id="part1-container" class="space-y-6"></div>
+                </section>
+
+                <!-- Phần 2: Trắc nghiệm Đúng/Sai -->
+                <section class="mb-10">
+                    <div class="border-b-2 border-teal-600 pb-2 mb-6">
+                        <h2 class="text-xl font-bold text-teal-800">PHẦN II. Câu hỏi trắc nghiệm đúng hoặc sai</h2>
+                        <p class="text-sm text-slate-500">Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai.</p>
+                    </div>
+                    <div id="part2-container" class="space-y-8"></div>
+                </section>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 py-6 border-t border-slate-200">
+                    <button type="button" onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        NỘP BÀI
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="w-full sm:w-auto px-8 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        LÀM LẠI
+                    </button>
+                </div>
+            </form>
+
+            <div id="result-box" class="hidden mt-8 p-6 rounded-xl border"></div>
+
+            <div class="mt-12 pt-8 border-t border-slate-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-slate-700">📊 Tổng hợp học sinh đã tham gia làm bài</h3>
+                    <button type="button" onclick="clearHistory()" class="text-xs text-red-500 hover:underline">Xóa lịch sử</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="p-3 border">Họ và tên</th>
+                                <th class="p-3 border">Lớp</th>
+                                <th class="p-3 border">Số câu đúng (P1)</th>
+                                <th class="p-3 border">Điểm đúng/sai (P2)</th>
+                                <th class="p-3 border">Thời gian nộp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <tr><td colspan="5" class="p-4 text-center text-slate-400">Chưa có dữ liệu học sinh nộp bài.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu Phần 1: 24 câu trắc nghiệm đơn
+        const part1Data = [
+            { q: "Câu 1: Vì sao phải kiểm tra chất lượng nước định kỳ trong ao nuôi thủy sản?", a: ["Để dự đoán thời tiết.", "Để bổ sung lượng nước trong ao.", "Để kịp thời phát hiện và xử lý những biến đổi bất lợi ảnh hưởng đến vật nuôi.", "Để định lượng thức ăn cần bổ sung cho cá."], correct: 2 },
+            { q: "Câu 2: Phát biểu nào đúng khi nói về vai trò của thủy sản đối với đời sống con người?", a: ["Cung cấp nguyên liệu cho chế biến và xuất khẩu.", "Cung cấp nước tưới tiêu cho trồng trọt.", "Cung cấp thịt, cá, trứng, sữa cho các nhà máy chế biến.", "Cung cấp nguồn thực phẩm giàu protein cho con người."], correct: 3 },
+            { q: "Câu 3: Một trong những biểu hiện khi cá thiếu oxygen là nổi đầu nhiều trên mặt nước. Người nuôi cá nên xử lý như thế nào?", a: ["Trồng bổ sung các loại rong, tảo.", "Sử dụng hệ thống nâng nhiệt, chiếu đèn hoặc sục khí.", "Bổ sung oxygen bằng cách sục khí, quạt nước.", "Bổ sung oxygen bằng hoà tan H2O2 (oxy già) vào nước."], correct: 2 },
+            { q: "Câu 4: Động vật thủy sản nào sau đây thuộc nhóm động vật thân mềm?", a: ["Tôm", "Cá trắm đen", "Mực nang", "Cá sấu"], correct: 2 },
+            { q: "Câu 5: Nếu phát hiện người dân dùng kích điện để khai thác cá trong khu vực bảo tồn, em nên làm gì?", a: ["Tranh luận trực tiếp với người vi phạm.", "Quay video để đăng lên mạng xã hội.", "Bỏ qua vì không liên quan đến mình.", "Báo cáo chính quyền và cơ quan chức năng địa phương."], correct: 3 },
+            { q: "Câu 6: Mô hình chăn nuôi nào mà sử dụng robot vắt sữa bò tự động, khép kín hoàn toàn, sữa không tiếp xúc với không khí nên sữa được đảm bảo vệ sinh?", a: ["Chăn nuôi theo tiêu chuẩn VietGAP.", "Chăn nuôi bán công nghiệp.", "Chăn nuôi công nghiệp.", "Chăn nuôi công nghệ cao."], correct: 3 },
+            { q: "Câu 7: Tại sao trồng trọt công nghệ cao lại giúp nâng cao năng suất và chất lượng nông sản?", a: ["Tăng lượng phân bón sử dụng trong sản xuất.", "Vì giảm chi phí và nhân công trong sản xuất.", "Vì chỉ sử dụng phân hóa học mà không dùng phân hữu cơ.", "Vì kiểm soát được môi trường và điều kiện sinh trưởng."], correct: 3 },
+            { q: "Câu 8: Thực trạng rừng nào dưới đây đang là vấn đề lo ngại ở nước ta hiện nay?", a: ["Nạn cháy rừng, phá rừng và khai thác trái phép vẫn diễn ra.", "Đất rừng ngày càng giảm độ màu mỡ và khô cằn.", "Tỷ lệ che phủ rừng trồng tăng cao.", "Rừng đặc dụng đang phát triển nhanh."], correct: 0 },
+            { q: "Câu 9: Mục đích việc tiêm phòng cho vật nuôi là gì?", a: ["Giúp vật nuôi tăng năng suất", "Tăng trọng lượng cho vật nuôi", "Phòng ngừa bệnh truyền nhiễm", "Làm vật nuôi dễ thuần hóa"], correct: 2 },
+            { q: "Câu 10: Những hoạt động nào dưới đây có vai trò bảo vệ tài nguyên rừng? (1) Phòng chống sâu bệnh; (2) Trồng cây trong khu công nghiệp; (3) Tuyên truyền pháp luật lâm nghiệp; (4) Xây dựng khu bảo tồn; (5) Tăng chăn thả gia súc rừng phòng hộ; (6) Khai thác rừng triệt để.", a: ["(1), (2), (3), (5).", "(1), (2), (3), (4).", "(1), (2), (3), (6).", "(1), (2), (4), (6)."], correct: 1 },
+            { q: "Câu 11: Sản phẩm nào dưới đây được chế biến từ sản phẩm trồng trọt?", a: ["Tinh bột sắn", "Sữa chua", "Ruốc thịt", "Lông vũ"], correct: 0 },
+            { q: "Câu 12: Loại cây nào dưới đây thuộc loại cây nông nghiệp hàng năm?", a: ["Vải thiều", "Cao su", "Lạc", "Cà phê"], correct: 2 },
+            { q: "Câu 13: Nhận định nào dưới đây là đúng về quy luật sinh trưởng, phát triển của cây rừng?", a: ["Cây rừng có khả năng ra hoa kết quả ngay trong giai đoạn non.", "Cây rừng ra hoa, kết quả đạt số lượng nhiều và chất lượng cao nhất ở giai đoạn gần thành thục.", "Sinh trưởng chậm lại, tán cây định hình năng suất và chất lượng ổn định, ra hoa đậu quả mạnh nhất ở giai đoạn thành thục.", "Cây rừng bắt đầu ra hoa kết quả là dấu hiệu giai đoạn thành thục của cây."], correct: 2 },
+            { q: "Câu 14: Khi độ pH nước ao nhỏ hơn 6, biện pháp xử lý phù hợp là gì?", a: ["Thay toàn bộ nước trong ao.", "Thêm phân chuồng vào ao.", "Thả thêm thực vật thủy sinh trong ao.", "Bón vôi để nâng độ pH phù hợp."], correct: 3 },
+            { q: "Câu 15: Vì sao thức ăn thủy sản giữ vai trò quan trọng trong nuôi thủy sản?", a: ["Giúp nước trong ao nuôi luôn sạch và vệ sinh.", "Cung cấp dinh dưỡng cho vật nuôi phát triển, ảnh hưởng trực tiếp đến năng suất và chất lượng của thủy sản.", "Giúp vật nuôi tăng sức đề kháng.", "Tăng khả năng sinh sản của thủy sản."], correct: 1 },
+            { q: "Câu 16: Nhận định nào sau đây là đúng khi nói về “Phân loại các nhóm thuỷ sản”?", a: ["Cá hồi vân, cá tầm, cá chép, cá quả, cá rô phi là nhóm sống ở vùng ôn đới nước lạnh.", "Dựa vào đặc điểm cấu tạo, có thể phân loại thuỷ sản thành 3 nhóm là nhóm cá, nhóm bò sát, nhóm nhuyễn thể.", "Những loài thuỷ sản ăn thức ăn là động vật, thực vật và mùn bã hữu cơ thuộc nhóm thuỷ sản ăn thịt.", "Thuỷ sản bản địa là những loài thuỷ sản có nguồn gốc và phân bố trong môi trường tự nhiên ở khu vực địa lí xác định."], correct: 3 },
+            { q: "Câu 17: Nhiệm vụ hàng đầu trong công tác bảo vệ rừng là gì?", a: ["Xây dựng đội ngũ quản lí rừng phù hợp.", "Khai thác gỗ hợp lý.", "Ngăn chặn cháy rừng và khai thác rừng trái phép.", "Tuyên truyền, bảo vệ động vật quý hiếm trong rừng."], correct: 2 },
+            { q: "Câu 18: Loại thức ăn nào sau đây thuộc nhóm thức ăn thô khô?", a: ["Bột cá", "Cám gạo", "Rơm", "Cỏ voi"], correct: 2 },
+            { q: "Câu 19: Một ao nuôi cá diện tích 1 ha. Thả cá rô phi mật độ 20.000 con/ha. Sau 6 tháng, tỷ lệ sống là 85%. Tính số lượng cá sống còn trong ao?", a: ["17.500 con", "17.000 con", "19.000 con", "17.200 con"], correct: 1 },
+            { q: "Câu 20: Phát biểu nào sai khi nói về xu hướng phát triển của thuỷ sản ở Việt Nam và trên thế giới?", a: ["Áp dụng công nghệ cao để phát triển bền vững.", "Phát triển bền vững gắn với bảo vệ nguồn lợi thủy sản.", "Hướng tới nuôi trồng theo tiêu chuẩn VietGAP.", "Phát triển thủy sản bền vững cần giảm tỷ lệ nuôi, tăng tỷ lệ khai thác thủy sản."], correct: 3 },
+            { q: "Câu 21: Vì sao phải chọn giống tốt trong nuôi thủy sản?", a: ["Để rút ngắn thời gian nuôi và tăng hiệu quả kinh tế.", "Để giảm số lượng thủy sản trong ao nuôi.", "Để giảm chi phí đầu tư trong nuôi thủy sản.", "Để giảm số lượng nước trong ao nuôi."], correct: 0 },
+            { q: "Câu 22: Biện pháp nào sau đây không phải là kĩ thuật chăm sóc rừng sau khi trồng?", a: ["Tỉa cành", "Chặt phá rừng", "Làm cỏ", "Bón phân"], correct: 1 },
+            { q: "Câu 23: Thống kê diện tích ba loại rừng (đặc dụng, phòng hộ, sản xuất) ở nước ta giai đoạn 2007 - 2022 (Hình 6.2). Lựa chọn biện pháp phát triển rừng bền vững?", a: ["Tiếp tục duy trì tình trạng trồng rừng sản xuất như biểu đồ.", "Cần chú trọng trồng để tăng diện tích rừng đặc dụng và rừng phòng hộ.", "Không cần tăng cường trồng rừng đặc dụng vì đã hợp lý.", "Chỉ cần chú trọng trồng rừng sản xuất để cung cấp lâm sản."], correct: 1 },
+            { q: "Câu 24: Vì sao nuôi thuỷ sản ven biển, hải đảo lại góp phần đảm bảo chủ quyền và an ninh Quốc gia?", a: ["Vì người dân có thể nuôi trồng, đánh bắt thuỷ sản ngoài phạm vi lãnh thổ Quốc gia mình.", "Vì người dân chỉ được nuôi trồng, đánh bắt thủy sản trong phạm vi lãnh thổ của Quốc gia mình.", "Vì người dân không thể nuôi trồng, đánh bắt thuỷ sản trong phạm vi lãnh thổ Quốc gia mình.", "Vì người dân có thể nuôi trồng, đánh bắt thuỷ sản trong lẫn ngoài phạm vi lãnh thổ Quốc gia mình."], correct: 1 }
+        ];
+
+        // Dữ liệu Phần 2: 4 câu đúng sai
+        const part2Data = [
+            {
+                q: "Câu 1: Để cây rừng sinh trưởng phát triển tốt cần phải có biện pháp cơ bản.",
+                items: [
+                    { text: "a) Chọn giống phù hợp với từng vùng sinh thái ở từng địa phương.", correct: true },
+                    { text: "b) Trồng cây với mật độ càng dày càng tốt.", correct: false },
+                    { text: "c) Làm đất kỹ thuật trước khi trồng rừng.", correct: true },
+                    { text: "d) Không cần chăm sóc sau khi trồng rừng.", correct: false }
+                ]
+            },
+            {
+                q: "Câu 2: Vào buổi sáng mùa hè, Bác A đi kiểm tra ao nuôi cá Rô phi thấy cá lờ đờ, bỏ ăn, lồi mắt, xuất huyết ở gốc vây.",
+                items: [
+                    { text: "a) Bệnh do liên cầu khuẩn Gram dương Streptococcus agalactiae gây ra.", correct: true },
+                    { text: "b) Tỉ lệ chết của cá trong ao nuôi nhiễm bệnh có thể từ 30% - đến 70 %, có trường hợp 100% nếu không được phát hiện và điều trị kịp thời.", correct: true },
+                    { text: "c) Cá chết do nhiễm bệnh không phải thu gom và xử lí theo quy định vì rất tốn kém.", correct: false },
+                    { text: "d) Vào những thời điểm nắng nóng, cho cá ăn bổ sung các chất tăng sức đề kháng như Betaglucan, vitamin C, hạ nhiệt độ hệ thống nuôi, duy trì chất lượng nước phù hợp.", correct: true }
+                ]
+            },
+            {
+                q: "Câu 3: Lợi ích của nuôi thuỷ sản theo tiêu chuẩn VietGAP đối với cơ sở nuôi là.",
+                items: [
+                    { text: "a) Tăng chi phí sản xuất đầu tư không kiểm soát trong nuôi trồng thủy sản.", correct: false },
+                    { text: "b) Làm việc trong môi trường an toàn đảm bảo vệ sinh, nâng cao kĩ năng lao động.", correct: true },
+                    { text: "c) Biết rõ nguồn gốc thực phẩm, công bằng trong việc lựa chọn thực phẩm an toàn.", correct: true },
+                    { text: "d) Có nguồn nguyên liệu đảm bảo, giảm chi phí kiểm tra, có cơ hội xuất khẩu.", correct: true }
+                ]
+            },
+            {
+                q: "Câu 4: Dựa theo Bảng 10.1 yêu cầu nhiệt độ nước nuôi một số loài động vật thủy sản (Cá rô phi: 10-39°C, thích hợp 25-30°C; Cá chép: 4-35°C, thích hợp 23-28°C; Cá tầm: 5-31°C, thích hợp 18-25°C; Tôm càng xanh: 22-33°C, thích hợp 28-30°C; Cua biển: 18-32°C, thích hợp 25-29°C).",
+                items: [
+                    { text: "a) Cá rô phi sinh trưởng phù hợp ở nhiệt độ từ 25°C đến 30°C.", correct: true },
+                    { text: "b) Cá tầm chịu lạnh tốt hơn tôm càng xanh.", correct: true },
+                    { text: "c) Nhiệt độ môi trường có ảnh hưởng trực tiếp đến các hoạt động sống... do hầu hết các loài động vật nuôi thủy sản là động vật hằng nhiệt.", correct: false },
+                    { text: "d) Các loài thủy sản đều yêu cầu nhiệt độ giống nhau.", correct: false }
+                ]
+            }
+        ];
+
+        function renderQuiz() {
+            // Render Phần 1
+            const p1Container = document.getElementById('part1-container');
+            let p1Html = '';
+            part1Data.forEach((item, idx) => {
+                p1Html += `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <p class="font-semibold text-slate-800 mb-3">${item.q}</p>
+                        <div class="space-y-2">
+                `;
+                item.a.forEach((opt, optIdx) => {
+                    p1Html += `
+                        <label class="flex items-center gap-3 p-2 rounded-lg hover:bg-emerald-50 cursor-pointer transition border border-transparent hover:border-emerald-200">
+                            <input type="radio" name="p1_q${idx}" value="${optIdx}" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-700">${opt}</span>
+                        </label>
+                    `;
+                });
+                p1Html += `</div></div>`;
+            });
+            p1Container.innerHTML = p1Html;
+
+            // Render Phần 2
+            const p2Container = document.getElementById('part2-container');
+            let p2Html = '';
+            part2Data.forEach((item, idx) => {
+                p2Html += `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <p class="font-semibold text-slate-800 mb-4">${item.q}</p>
+                        <div class="space-y-3">
+                `;
+                item.items.forEach((sub, subIdx) => {
+                    p2Html += `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-white rounded-lg border border-slate-200">
+                            <span class="text-sm text-slate-700 flex-1">${sub.text}</span>
+                            <div class="flex items-center gap-4 shrink-0">
+                                <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-emerald-700">
+                                    <input type="radio" name="p2_q${idx}_sub${subIdx}" value="true" class="text-emerald-600"> Đúng
+                                </label>
+                                <label class="inline-flex items-center gap-1 cursor-pointer font-medium text-red-600">
+                                    <input type="radio" name="p2_q${idx}_sub${subIdx}" value="false" class="text-red-600"> Sai
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                });
+                p2Html += `</div></div>`;
+            });
+            p2Container.innerHTML = p2Html;
+
+            loadHistory();
+        }
+
+        function submitQuiz() {
+            const name = document.getElementById('student-name').value.trim();
+            const className = document.getElementById('student-class').value.trim();
+
+            if (!name || !className) {
+                alertBox("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài!", "error");
+                return;
+            }
+
+            let p1Score = 0;
+            part1Data.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="p1_q${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === item.correct) {
+                    p1Score++;
+                }
+            });
+
+            let p2CorrectSub = 0;
+            let p2TotalSub = 0;
+            part2Data.forEach((item, idx) => {
+                item.items.forEach((sub, subIdx) => {
+                    p2TotalSub++;
+                    const selected = document.querySelector(`input[name="p2_q${idx}_sub${subIdx}"]:checked`);
+                    if (selected) {
+                        const val = selected.value === 'true';
+                        if (val === sub.correct) {
+                            p2CorrectSub++;
+                        }
+                    }
+                });
+            });
+
+            // Hiển thị kết quả chi tiết
+            const resultBox = document.getElementById('result-box');
+            resultBox.classList.remove('hidden');
+            let isPassed = p1Score >= 15;
+            resultBox.className = `mt-8 p-6 rounded-xl border ${isPassed ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            resultBox.innerHTML = `
+                <h3 class="text-xl font-bold mb-2">🎉 Kết Quả Bài Làm Của: ${name} (${className})</h3>
+                <p class="text-base mb-1">✔️ <strong>Phần I (Trắc nghiệm đơn):</strong> Đúng ${p1Score} / ${part1Data.length} câu.</p>
+                <p class="text-base mb-3">✔️ <strong>Phần II (Đúng/Sai):</strong> Trả lời đúng ${p2CorrectSub} / ${p2TotalSub} ý.</p>
+                <p class="text-sm italic">${isPassed ? '👉 Đánh giá: Đạt yêu cầu kiến thức ôn tập tốt nghiệp!' : '👉 Đánh giá: Cần ôn tập và củng cố thêm kiến thức.'}</p>
+            `;
+
+            // Lưu lịch sử học sinh
+            saveHistory(name, className, p1Score, `${p2CorrectSub}/${p2TotalSub}`);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-form').reset();
+            document.getElementById('result-box').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function alertBox(message, type) {
+            const resultBox = document.getElementById('result-box');
+            resultBox.classList.remove('hidden');
+            resultBox.className = `mt-8 p-6 rounded-xl border bg-red-50 border-red-300 text-red-900`;
+            resultBox.innerHTML = `<p class="font-semibold">⚠️ ${message}</p>`;
+        }
+
+        function saveHistory(name, className, p1Score, p2Score) {
+            let history = JSON.parse(localStorage.getItem('gdtx_cong_nghe_history')) || [];
+            const timeStr = new Date().toLocaleString('vi-VN');
+            history.unshift({ name, className, p1Score, p2Score, timeStr });
+            if (history.length > 20) history.pop(); // Giữ tối đa 20 kết quả gần nhất
+            localStorage.setItem('gdtx_cong_nghe_history', JSON.stringify(history));
+            loadHistory();
+        }
+
+        function loadHistory() {
+            const tbody = document.getElementById('history-table-body');
+            let history = JSON.parse(localStorage.getItem('gdtx_cong_nghe_history')) || [];
+            if (history.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">Chưa có dữ liệu học sinh nộp bài.</td></tr>`;
+                return;
+            }
+            let html = '';
+            history.forEach(item => {
+                html += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3 border font-medium">${item.name}</td>
+                        <td class="p-3 border">${item.className}</td>
+                        <td class="p-3 border text-center font-semibold text-emerald-600">${item.p1Score}/24</td>
+                        <td class="p-3 border text-center font-semibold text-teal-600">${item.p2Score} ý</td>
+                        <td class="p-3 border text-slate-500 text-xs">${item.timeStr}</td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('gdtx_cong_nghe_history');
+            loadHistory();
+        }
+
+        // Khởi chạy render đề thi khi tải trang
+        window.onload = function() {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
